@@ -1,2 +1,11 @@
-// Replace all demo content with owner-approved information before publishing.
-window.RESTAURANT={name:"Kanhaji Family Restaurant",demoMenu:true,phone:"",whatsapp:"",address:"",hours:"",mapsUrl:"",menu:[{name:"Paneer starter",category:"Starters",description:"Illustrative menu item",price:null},{name:"Vegetable biryani",category:"Rice",description:"Illustrative menu item",price:null},{name:"Dal and roti",category:"Main course",description:"Illustrative menu item",price:null},{name:"Fresh lime drink",category:"Beverages",description:"Illustrative menu item",price:null}]};
+// This file is public. Include only owner-approved public business information.
+window.RESTAURANT = {
+  name: "Kanhaji Family Restaurant",
+  confirmed: { menu: false, phone: false, whatsapp: false, address: false, hours: false, maps: false },
+  phone: "", // International number with +, e.g. +countrycode...
+  whatsapp: "", // International digits only, no +.
+  address: "",
+  hours: "",
+  mapsUrl: "",
+  menu: []
+};

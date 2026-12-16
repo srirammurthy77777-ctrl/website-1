@@ -1,1 +1,86 @@
-"use strict";const c=window.RESTAURANT,$=id=>document.getElementById(id);let category="All";const el=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;return e;};function card(title,body,meta){const d=el("article","");d.className="card";if(meta)d.append(el("small",meta));d.append(el("h3",title),el("p",body));return d;}function render(){const q=$("search").value.trim().toLowerCase();const rows=c.menu.filter(m=>(category==="All"||m.category===category)&&[m.name,m.description,m.category].join(" ").toLowerCase().includes(q));$("dishes").replaceChildren(...rows.map(m=>card(m.name,m.description+(Number.isFinite(m.price)?" • ₹"+m.price:""),m.category)));if(!rows.length)$("dishes").append(el("p","No matching dishes."));for(const b of $("filters").children)b.setAttribute("aria-pressed",String(b.textContent===category));}for(const name of ["All",...new Set(c.menu.map(m=>m.category))]){const b=el("button",name);b.type="button";b.addEventListener("click",()=>{category=name;render();});$("filters").append(b);}$("menuNote").textContent=c.demoMenu?"Sample menu for preview only. Actual dishes and prices are not yet verified.":"Contact the restaurant to confirm availability.";$("search").addEventListener("input",render);render();for(const [title,value] of [["Address",c.address],["Opening hours",c.hours],["Phone",c.phone]])$("details").append(card(title,value||"Awaiting verified details"));if(/^https:\/\//i.test(c.mapsUrl)){$("maps").href=c.mapsUrl;$("maps").hidden=false;}const date=$("form").elements.date;const now=new Date();date.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");$("form").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=["Table enquiry for "+c.name,"Name: "+d.get("name"),"Date: "+d.get("date"),"Time: "+d.get("time"),"Guests: "+d.get("guests"),"Notes: "+d.get("notes")].join("\n");$("message").value=msg;$("message").hidden=false;$("copy").hidden=false;if(/^\d{8,15}$/.test(c.whatsapp)){$("whatsapp").href="https://wa.me/"+c.whatsapp+"?text="+encodeURIComponent(msg);$("whatsapp").hidden=false;}$("status").textContent="Enquiry prepared, not sent. "+($("whatsapp").hidden?"Contact number is not configured; copy the enquiry.":"Open WhatsApp to send.");});$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("message").value);$("status").textContent="Enquiry copied.";}catch{$("message").select();$("status").textContent="Select and copy the enquiry manually.";}});$("toggle").addEventListener("click",()=>{$("toggle").setAttribute("aria-expanded",String($("nav").classList.toggle("open")));});$("nav").addEventListener("click",e=>{if(e.target.closest("a")){$("nav").classList.remove("open");$("toggle").setAttribute("aria-expanded","false");}});
+"use strict";
+
+const c = window.RESTAURANT || {};
+const $ = (id) => document.getElementById(id);
+const text = (value) => typeof value === "string" ? value.trim() : "";
+const card = (title, body, meta) => {
+  const element = document.createElement("article");
+  element.className = "card";
+  const add = (tag, value) => {
+    const child = document.createElement(tag);
+    child.textContent = value;
+    element.append(child);
+  };
+  if (meta) add("small", meta);
+  add("h3", title);
+  add("p", body);
+  return element;
+};
+
+const menu = c.confirmed?.menu === true && Array.isArray(c.menu)
+  ? c.menu.filter((item) => item && text(item.name) && text(item.category))
+  : [];
+if (menu.length) {
+  $("menuTools").hidden = false;
+  $("menuNote").textContent = "Contact the restaurant to confirm availability.";
+  let category = "All";
+  const render = () => {
+    const query = $("search").value.trim().toLowerCase();
+    const rows = menu.filter((item) => (category === "All" || item.category === category) &&
+      [item.name, item.description, item.category].join(" ").toLowerCase().includes(query));
+    $("dishes").replaceChildren(...rows.map((item) => {
+      const price = Number.isFinite(item.price) && item.price >= 0 ? "₹" + item.price : "Ask for current price";
+      return card(item.name, [text(item.description), price].filter(Boolean).join(" • "), item.category);
+    }));
+    if (!rows.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No matching dishes.";
+      $("dishes").append(empty);
+    }
+    for (const button of $("filters").children) {
+      button.setAttribute("aria-pressed", String(button.textContent === category));
+    }
+  };
+  for (const name of new Set(["All", ...menu.map((item) => item.category)])) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.addEventListener("click", () => { category = name; render(); });
+    $("filters").append(button);
+  }
+  $("search").addEventListener("input", render);
+  render();
+}
+
+const showLink = (id, url) => {
+  $(id).href = url;
+  $(id).hidden = false;
+};
+for (const [key, label] of [["address", "Address"], ["hours", "Opening hours"], ["phone", "Phone"]]) {
+  if (c.confirmed?.[key] === true && text(c[key])) $("details").append(card(label, text(c[key])));
+}
+const phone = text(c.phone).replace(/[ ()-]/g, "");
+if (c.confirmed?.phone === true && /^\+[1-9]\d{7,14}$/.test(phone)) showLink("call", "tel:" + phone);
+const whatsapp = text(c.whatsapp);
+if (c.confirmed?.whatsapp === true && /^[1-9]\d{7,14}$/.test(whatsapp)) {
+  showLink("whatsapp", "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent("Hello, could you share your current menu and opening hours?"));
+}
+if (c.confirmed?.maps === true && text(c.mapsUrl)) {
+  try {
+    const url = new URL(c.mapsUrl);
+    const mapsHost = (url.hostname === "google.com" || url.hostname === "www.google.com" ||
+      url.hostname === "maps.google.com") && /^\/maps(?:\/|$)/.test(url.pathname);
+    if (url.protocol === "https:" && !url.username && !url.password && !url.port &&
+        (mapsHost || url.hostname === "maps.app.goo.gl")) showLink("maps", url.href);
+  } catch { /* Invalid links stay hidden. */ }
+}
+$("visitNote").hidden = Boolean($("details").children.length || ["call", "whatsapp", "maps"].some((id) => !$(id).hidden));
+$("toggle").addEventListener("click", () => {
+  $("toggle").setAttribute("aria-expanded", String($("nav").classList.toggle("open")));
+});
+$("nav").addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    $("nav").classList.remove("open");
+    $("toggle").setAttribute("aria-expanded", "false");
+  }
+});

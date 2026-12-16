@@ -1,1 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Kanhaji Family Restaurant – explore the menu and plan a visit."><title>Kanhaji Family Restaurant</title><link rel="stylesheet" href="style.css"><script src="config.js" defer></script><script src="app.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="#home">Kanhaji <small>FAMILY RESTAURANT</small></a><button id="toggle" aria-controls="nav" aria-expanded="false">Menu</button><nav id="nav"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Visit</a></nav></header><main id="main"><section class="hero" id="home"><div><p class="eyebrow">Gather around the table</p><h1>Good food.<br>Great company.</h1><p>Make room for family, friends and memorable meals.</p><div class="actions"><a class="pill" href="#menu">Explore menu</a><a class="outline" href="#visit">Plan a visit</a></div></div><div class="plate" aria-hidden="true"><div>✦<strong>K</strong>✦</div></div></section><section id="menu"><p class="eyebrow">Explore our menu</p><h2>Find your favourite</h2><p id="menuNote">The current menu and dine-in prices are not yet confirmed.</p><div id="menuTools" hidden><div id="filters" class="actions"></div><label>Search dishes<input id="search" type="search" placeholder="Search menu"></label></div><div id="dishes" class="cards" aria-live="polite"></div></section><section id="about" class="about"><p class="eyebrow">Made for togetherness</p><h2>A table for every occasion.</h2><p>Discover a welcoming dining experience for everyday meals, family gatherings and special moments. Contact the restaurant for current offerings.</p></section><section id="visit"><p class="eyebrow">Come say hello</p><h2>Visit Kanhaji</h2><div id="details" class="cards"></div><p id="visitNote">Contact details and hours are not yet confirmed.</p><div class="actions"><a id="call" class="pill" hidden>Call the restaurant</a><a id="whatsapp" class="outline" hidden target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a><a id="maps" class="outline" hidden target="_blank" rel="noopener noreferrer">Get directions</a></div></section></main><footer><strong>Kanhaji Family Restaurant</strong><p>Website preview • Business information subject to verification.</p><a href="#home">Back to top ↑</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Kanhaji Family Restaurant in Visakhapatnam. Explore the menu and visit information.">
+  <title>Kanhaji Family Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="shell top">
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true">K</span><span>Kanhaji <small>Family Restaurant</small></span></a>
+      <button id="toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+      <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Visit</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section id="home" class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">Family dining · Visakhapatnam</p>
+        <h1 id="headline">Good food.<br>Better together.</h1>
+        <p class="lede">A place to slow down and share a meal.</p>
+        <div class="actions">
+          <a class="pill" href="#menu">Explore menu <span aria-hidden="true">↗</span></a>
+          <a class="outline" href="#visit">Plan a visit</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="plate"><div class="plate-inner"><span class="monogram">K</span><span class="plate-copy">K A N H A J I</span></div></div>
+      </div>
+    </section>
+
+    <div class="tiles">
+      <section id="menu" class="tile menu-tile">
+        <p class="eyebrow">01 / Menu</p>
+        <h2>Find your favourite.</h2>
+        <p id="menuNote">The current menu and dine-in prices are not yet confirmed.</p>
+        <div id="menuTools" hidden>
+          <div id="filters" class="actions" aria-label="Menu filters"></div>
+          <label for="search">Search dishes</label>
+          <input id="search" type="search" placeholder="Search menu">
+        </div>
+        <div id="dishes" class="cards" aria-live="polite"></div>
+      </section>
+
+      <section id="about" class="tile about">
+        <p class="eyebrow">02 / About</p>
+        <h2>Room for the whole family.</h2>
+        <p>From an everyday meal to a family get-together, make time for the people you want around the table.</p>
+      </section>
+
+      <section id="visit" class="tile visit">
+        <p class="eyebrow">03 / Visit</p>
+        <h2>Come say hello.</h2>
+        <div id="details" class="cards"></div>
+        <p id="visitNote">Contact details and hours are not yet confirmed.</p>
+        <div class="actions">
+          <a id="call" class="pill" hidden>Call the restaurant</a>
+          <a id="whatsapp" class="outline" hidden target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+          <a id="maps" class="outline" hidden target="_blank" rel="noopener noreferrer">Get directions</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="shell foot"><div><strong>Kanhaji Family Restaurant</strong><p>Independent design preview.</p></div><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
